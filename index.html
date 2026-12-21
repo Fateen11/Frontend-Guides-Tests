@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fef3c7">
+  <meta name="description" content="Frontend Guides: practical, approachable frontend development learning resources. Built by learners, for learners.">
+  <title>Frontend Guides | Build your web skills</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fffaf2;
+      --surface: rgba(255,255,255,.82);
+      --surface-solid: #ffffff;
+      --text: #1f2937;
+      --muted: #596273;
+      --line: rgba(31,41,55,.10);
+      --orange: #fb923c;
+      --pink: #f472b6;
+      --purple: #a78bfa;
+      --blue: #60a5fa;
+      --red: #f87171;
+      --green: #34d399;
+      --gradient: linear-gradient(110deg, #fb923c 0%, #f472b6 52%, #a78bfa 100%);
+      --hero-wash: linear-gradient(135deg, #fff1cf 0%, #ffe2ee 52%, #e8e2ff 100%);
+      --shadow: 0 18px 55px rgba(83, 60, 91, .10);
+      --header: rgba(255,250,242,.78);
+    }
+    body.dark {
+      color-scheme: dark;
+      --bg: #1e293b;
+      --surface: rgba(31,41,55,.84);
+      --surface-solid: #1f2937;
+      --text: #e0e7ff;
+      --muted: #a5b4fc;
+      --line: rgba(224,231,255,.12);
+      --hero-wash: linear-gradient(135deg, #29364c 0%, #382d49 52%, #292d50 100%);
+      --shadow: 0 18px 55px rgba(0,0,0,.24);
+      --header: rgba(30,41,59,.82);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-width: 320px; background: var(--bg); color: var(--text);
+      font-family: 'Poppins', sans-serif; line-height: 1.65;
+      transition: background .25s ease, color .25s ease;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
+      background: var(--header); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+    .brand span { font-size: 1.05rem; }
+    .nav-links { display: flex; align-items: center; gap: 27px; }
+    .nav-links a { color: var(--muted); font-size: .88rem; font-weight: 600; text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .theme-toggle, .menu-toggle {
+      width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line);
+      border-radius: 14px; background: var(--surface); color: var(--text); cursor: pointer;
+    }
+    .menu-toggle { display: none; }
+    .hero { padding: 74px 0 54px; }
+    .hero-panel {
+      position: relative; overflow: hidden; isolation: isolate; border: 1px solid var(--line);
+      border-radius: 34px; padding: clamp(30px, 6vw, 76px); background: var(--hero-wash); box-shadow: var(--shadow);
+    }
+    .hero-panel::before, .hero-panel::after {
+      content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(1px); pointer-events: none;
+    }
+    .hero-panel::before { width: 300px; height: 300px; right: -85px; top: -120px; background: rgba(255,255,255,.28); }
+    .hero-panel::after { width: 220px; height: 220px; right: 20%; bottom: -150px; background: rgba(255,255,255,.22); }
+    .hero-content { max-width: 710px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid rgba(255,255,255,.65);
+      border-radius: 999px; background: rgba(255,255,255,.42); color: #704d68; font-size: .76rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+    }
+    body.dark .eyebrow { color: #f2d9ef; border-color: rgba(224,231,255,.15); background: rgba(31,41,55,.38); }
+    h1 { max-width: 760px; margin: 22px 0 16px; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.08; letter-spacing: -.065em; font-weight: 800; }
+    .gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 610px; margin: 0; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.12rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 21px; border: 1px solid transparent; border-radius: 15px; text-decoration: none;
+      font-size: .9rem; font-weight: 700; transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #fff; background: var(--gradient); box-shadow: 0 9px 22px rgba(244,114,182,.23); }
+    .button-secondary { color: var(--text); background: var(--surface); border-color: var(--line); }
+    .hero-note { margin-top: 24px; color: var(--muted); font-size: .82rem; }
+    .hero-note strong { color: var(--text); }
+    .section { padding: 48px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 25px; }
+    .section-kicker { margin: 0 0 7px; color: #d977a8; font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .section-heading h2 { margin: 0; font-size: clamp(1.8rem, 3.5vw, 2.7rem); line-height: 1.2; letter-spacing: -.045em; }
+    .section-heading p { max-width: 440px; margin: 0; color: var(--muted); font-size: .9rem; }
+    .topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .topic-card {
+      min-height: 205px; padding: 24px; border: 1px solid var(--line); border-radius: 22px;
+      background: var(--surface); box-shadow: 0 8px 25px rgba(31,41,55,.035);
+      transition: transform .22s, box-shadow .22s, border-color .22s;
+    }
+    .topic-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .topic-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px; font-size: 1.3rem; margin-bottom: 17px; }
+    .icon-orange { background: rgba(251,146,60,.16); } .icon-pink { background: rgba(244,114,182,.16); }
+    .icon-purple { background: rgba(167,139,250,.18); } .icon-blue { background: rgba(96,165,250,.17); }
+    .icon-red { background: rgba(248,113,113,.16); } .icon-green { background: rgba(52,211,153,.16); }
+    .topic-card h3 { margin: 0 0 7px; font-size: 1.08rem; letter-spacing: -.02em; }
+    .topic-card p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .feature-band {
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: center;
+      margin: 42px 0; padding: clamp(26px, 5vw, 48px); border: 1px solid var(--line); border-radius: 28px;
+      background: var(--surface); box-shadow: var(--shadow);
+    }
+    .feature-band h2 { margin: 0 0 12px; font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.2; letter-spacing: -.045em; }
+    .feature-band p { margin: 0; color: var(--muted); }
+    .feature-points { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .feature-point { padding: 15px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); font-size: .84rem; font-weight: 600; }
+    .feature-point span { display: block; margin-bottom: 5px; font-size: 1.2rem; }
+    .mission {
+      text-align: center; padding: 50px 24px; border-radius: 28px; background: var(--hero-wash);
+      border: 1px solid var(--line);
+    }
+    .mission h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 3.5vw, 2.6rem); letter-spacing: -.05em; }
+    .mission p { max-width: 720px; margin: 0 auto; color: var(--muted); }
+    .cta { padding: 58px 0 76px; text-align: center; }
+    .cta h2 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.05em; }
+    .cta p { max-width: 580px; margin: 0 auto; color: var(--muted); }
+    .cta .hero-actions { justify-content: center; }
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    footer a { color: var(--muted); font-weight: 600; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #6366f1; outline-offset: 3px; }
+    @media (max-width: 760px) {
+      .nav { min-height: 68px; }
+      .menu-toggle { display: grid; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px;
+        flex-direction: column; align-items: stretch; gap: 15px; background: var(--surface-solid); border-bottom: 1px solid var(--line);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 5px 0; }
+      .hero { padding-top: 34px; }
+      .hero-panel { border-radius: 25px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .topic-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature-band { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .brand span { font-size: .94rem; }
+      .brand img { width: 37px; height: 37px; }
+      .hero-panel { padding: 29px 22px; }
+      h1 { font-size: clamp(2.35rem, 12vw, 3.5rem); }
+      .button { width: 100%; }
+      .topic-grid { grid-template-columns: 1fr; }
+      .topic-card { min-height: auto; }
+      .feature-points { grid-template-columns: 1fr 1fr; }
+      .mission { padding: 36px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Frontend Guides home">
+        <img src="1.png" alt="">
+        <span>Frontend Guides</span>
+      </a>
+      <nav class="nav-links" id="primaryNav" aria-label="Main navigation">
+        <a href="#learn">Explore topics</a>
+        <a href="#mission">Our mission</a>
+        <a href="notices.html">Notices</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="darkModeToggle" type="button" aria-label="Switch to dark mode" title="Toggle colour theme">🌙</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-panel">
+          <div class="hero-content">
+            <span class="eyebrow">✦ Learn · Practise · Create</span>
+            <h1>Your next idea deserves a place <span class="gradient-text">on the web.</span></h1>
+            <p class="hero-copy">Explore frontend development through approachable guides, practical learning resources and hands-on challenges. Start with the basics, then build something of your own.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="content.html">Explore the guides <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="#learn">Discover what you can learn</a>
+            </div>
+            <p class="hero-note"><strong>Built by learners, for learners.</strong> Open-source learning, made more approachable.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="learn">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Choose your starting point</p>
+            <h2>Make the web your canvas.</h2>
+          </div>
+          <p>From your first HTML element to modern frontend frameworks, explore the tools and ideas behind the websites you use every day.</p>
+        </div>
+        <div class="topic-grid">
+          <article class="topic-card">
+            <div class="topic-icon icon-orange" aria-hidden="true">〈/〉</div>
+            <h3>HTML Basics</h3>
+            <p>Understand the structure of the web and learn to give your content meaning with HTML.</p>
+          </article>
+          <article class="topic-card">
+            <div class="topic-icon icon-pink" aria-hidden="true">✿</div>
+            <h3>CSS Styling</h3>
+            <p>Bring pages to life with colour, typography, layouts and thoughtful visual details.</p>
+          </article>
+          <article class="topic-card">
+            <div class="topic-icon icon-purple" aria-hidden="true">✳</div>
+            <h3>JavaScript</h3>
+            <p>Explore the language that makes websites interactive, responsive and dynamic.</p>
+          </article>
+          <article class="topic-card">
+            <div class="topic-icon icon-blue" aria-hidden="true">⚛</div>
+            <h3>React</h3>
+            <p>Discover component-based interfaces and the ideas behind building with React.</p>
+          </article>
+          <article class="topic-card">
+            <div class="topic-icon icon-red" aria-hidden="true">◇</div>
+            <h3>Angular</h3>
+            <p>Get introduced to a comprehensive framework for structured web applications.</p>
+          </article>
+          <article class="topic-card">
+            <div class="topic-icon icon-green" aria-hidden="true">V</div>
+            <h3>Vue.js</h3>
+            <p>Meet an approachable framework for creating user interfaces and web experiences.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="feature-band">
+        <div>
+          <p class="section-kicker">A little more than reading</p>
+          <h2>Learn it. Try it. Make it yours.</h2>
+          <p>Good learning happens when ideas turn into practice. Explore the guides, test your understanding with available quizzes, and keep building your skills one step at a time.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="content.html">Start exploring <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="notices.html">Latest notices</a>
+          </div>
+        </div>
+        <div class="feature-points" aria-label="Learning approach">
+          <div class="feature-point"><span>📚</span>Clear learning guides</div>
+          <div class="feature-point"><span>✍️</span>Practice and quizzes</div>
+          <div class="feature-point"><span>🏅</span>Learning milestones</div>
+          <div class="feature-point"><span>🌱</span>Keep growing</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mission">
+      <div class="container">
+        <div class="mission">
+          <p class="section-kicker">Why Frontend Guides exists</p>
+          <h2>By learners, for learners.</h2>
+          <p>Our mission is to make frontend development easier to explore through comprehensive, understandable and practical learning resources. We believe knowledge grows when it is shared, curiosity is encouraged, and learners are given room to create.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <p class="section-kicker">Your journey starts here</p>
+        <h2>Ready to build your first idea?</h2>
+        <p>Take the first step, explore a guide and turn what you learn into something real.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="content.html">Explore Frontend Guides <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Frontend Guides. Open-source under the <a href="https://github.com/Fateen11/frontend-guides/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.</span>
+      <a href="notices.html">Notices</a>
+    </div>
+  </footer>
+
+  <script>
+    const body = document.body;
+    const themeButton = document.getElementById('darkModeToggle');
+    const savedTheme = localStorage.getItem('darkMode');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    function setTheme(isDark) {
+      body.classList.toggle('dark', isDark);
+      themeButton.textContent = isDark ? '☀️' : '🌙';
+      themeButton.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#1e293b' : '#fef3c7');
+    }
+    setTheme(savedTheme === 'enabled' || (!savedTheme && systemPrefersDark));
+
+    themeButton.addEventListener('click', () => {
+      const isDark = !body.classList.contains('dark');
+      setTheme(isDark);
+      localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+    });
+
+    const menuButton = document.getElementById('menuToggle');
+    const nav = document.getElementById('primaryNav');
+    menuButton.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      menuButton.textContent = isOpen ? '✕' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation');
+      menuButton.textContent = '☰';
+    }));
+  </script>
+</body>
+</html>

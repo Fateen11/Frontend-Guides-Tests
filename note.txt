@@ -1,0 +1,48 @@
+HTML is the foundation. Students learn how webpages are structured and how to add content.
+1. Introduction to HTML and the Web
+2. Setting Up Your First HTML File
+3. HTML Elements and Tags
+4. Headings and Paragraphs
+5. Text Formatting and Comments
+6. Links and Navigation
+7. Adding Images
+8. Lists: Ordered and Unordered
+9. Tables and Their Structure
+10. Forms and Input Elements
+Phase project: Build a personal profile webpage using headings, paragraphs, images, links, lists and a simple form.
+
+
+Phase 2
+CSS: Designing the Web
+Students take their plain HTML pages and make them visually appealing.
+1. Introduction to CSS
+2. Connecting CSS with HTML
+3. CSS Selectors
+4. Colors and Backgrounds
+5. Fonts and Text Styling
+6. Width, Height and Units
+7. The CSS Box Model
+8. Borders, Margins and Padding
+9. Styling Links and Buttons
+10. Introduction to Flexbox
+11. Introduction to Responsive Design
+12. CSS Transitions and Hover Effects
+Phase project: Design a complete personal portfolio webpage using HTML and CSS.
+
+
+Phase 3
+Basic JavaScript: Making the Web Interactive
+This is where students learn how to make their webpages respond to user actions.
+1. Introduction to JavaScript
+2. Adding JavaScript to HTML
+3. Variables and Constants
+4. Data Types
+5. Operators and Expressions
+6. Conditional Statements
+7. Loops
+8. Functions
+9. Introduction to the DOM
+10. Selecting and Modifying HTML Elements
+11. Events and Event Listeners
+12. Basic Form Validation
+Phase project: Build an interactive webpage with a button, a simple calculator or counter, and a form with basic validation.

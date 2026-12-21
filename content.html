@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fef3c7">
+  <meta name="description" content="Course 1: Frontend Basics — Learn HTML, CSS, and JavaScript step by step on Frontend Guides.">
+  <title>Course 1: Frontend Basics | Frontend Guides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fffaf2;
+      --surface: rgba(255,255,255,.82);
+      --surface-solid: #ffffff;
+      --text: #1f2937;
+      --muted: #596273;
+      --line: rgba(31,41,55,.10);
+      --orange: #fb923c;
+      --orange-deep: #ea580c;
+      --pink: #f472b6;
+      --purple: #a78bfa;
+      --purple-deep: #7c3aed;
+      --blue: #60a5fa;
+      --blue-deep: #2563eb;
+      --amber: #f59e0b;
+      --amber-deep: #d97706;
+      --red: #f87171;
+      --green: #34d399;
+      --green-deep: #059669;
+      --gradient: linear-gradient(110deg, #fb923c 0%, #f472b6 52%, #a78bfa 100%);
+      --hero-wash: linear-gradient(135deg, #fff1cf 0%, #ffe2ee 52%, #e8e2ff 100%);
+      --shadow: 0 18px 55px rgba(83, 60, 91, .10);
+      --header: rgba(255,250,242,.78);
+    }
+    body.dark {
+      color-scheme: dark;
+      --bg: #1e293b;
+      --surface: rgba(31,41,55,.84);
+      --surface-solid: #1f2937;
+      --text: #e0e7ff;
+      --muted: #a5b4fc;
+      --line: rgba(224,231,255,.12);
+      --orange-deep: #fb923c;
+      --blue-deep: #60a5fa;
+      --amber-deep: #fbbf24;
+      --purple-deep: #a78bfa;
+      --green-deep: #34d399;
+      --hero-wash: linear-gradient(135deg, #29364c 0%, #382d49 52%, #292d50 100%);
+      --shadow: 0 18px 55px rgba(0,0,0,.24);
+      --header: rgba(30,41,59,.82);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.65;
+      transition: background .25s ease, color .25s ease;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
+      background: var(--header); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+    .brand span { font-size: 1.05rem; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { color: var(--muted); font-size: .88rem; font-weight: 600; text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .theme-toggle, .menu-toggle {
+      width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line);
+      border-radius: 14px; background: var(--surface); color: var(--text); cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .theme-toggle:hover, .menu-toggle:hover { transform: translateY(-2px); }
+    .menu-toggle { display: none; }
+
+    /* Hero Banner */
+    .hero { padding: 48px 0 28px; }
+    .hero-panel {
+      position: relative; overflow: hidden; isolation: isolate; border: 1px solid var(--line);
+      border-radius: 30px; padding: clamp(28px, 5vw, 56px); background: var(--hero-wash); box-shadow: var(--shadow);
+    }
+    .hero-panel::before, .hero-panel::after {
+      content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+    }
+    .hero-panel::before { width: 260px; height: 260px; right: -70px; top: -100px; background: rgba(255,255,255,.28); }
+    .hero-panel::after { width: 190px; height: 190px; right: 22%; bottom: -120px; background: rgba(255,255,255,.22); }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border: 1px solid rgba(255,255,255,.65);
+      border-radius: 999px; background: rgba(255,255,255,.42); color: #704d68; font-size: .75rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+    }
+    body.dark .eyebrow { color: #f2d9ef; border-color: rgba(224,231,255,.15); background: rgba(31,41,55,.38); }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -.055em;
+      font-weight: 800;
+    }
+    .gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 620px; margin: 0; color: var(--muted); font-size: clamp(.95rem, 1.4vw, 1.05rem); }
+
+    /* Quick Jump Pills */
+    .jump-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+    .jump-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 13px;
+      background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--text);
+      font-size: .84rem; font-weight: 600; cursor: pointer; transition: transform .2s, box-shadow .2s;
+    }
+    .jump-pill:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(31,41,55,.06); }
+    .toggle-all-btn {
+      margin-left: auto;
+      background: var(--surface-solid);
+      color: var(--muted);
+    }
+    .toggle-all-btn:hover { color: var(--text); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-html { background: var(--orange); }
+    .dot-css { background: var(--blue); }
+    .dot-js { background: var(--amber); }
+    .dot-exam { background: var(--purple); }
+
+    /* Course Module Sections & Collapsible Controls */
+    .module-section { padding: 30px 0 12px; scroll-margin-top: 84px; }
+    .module-header {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      padding: 14px 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .module-header:hover {
+      box-shadow: 0 8px 24px rgba(31,41,55,.05);
+      border-color: rgba(124, 58, 237, .28);
+    }
+    .module-title-wrap { display: flex; align-items: center; gap: 14px; }
+    .module-meta { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+    .module-badge {
+      width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center;
+      font-size: 1.3rem; font-weight: 700; flex-shrink: 0;
+    }
+    .badge-html { background: rgba(251,146,60,.16); color: var(--orange-deep); }
+    .badge-css { background: rgba(96,165,250,.17); color: var(--blue-deep); }
+    .badge-js { background: rgba(245,158,11,.17); color: var(--amber-deep); }
+    .badge-exam { background: rgba(167,139,250,.18); color: var(--purple-deep); }
+
+    .module-kicker {
+      margin: 0; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .kicker-html { color: var(--orange-deep); }
+    .kicker-css { color: var(--blue-deep); }
+    .kicker-js { color: var(--amber-deep); }
+    .kicker-exam { color: var(--purple-deep); }
+
+    .module-header h2 { margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.85rem); line-height: 1.2; letter-spacing: -.04em; }
+    .lesson-count {
+      padding: 6px 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line);
+      color: var(--muted); font-size: .8rem; font-weight: 600;
+    }
+    .chevron-icon {
+      width: 34px; height: 34px;
+      display: grid; place-items: center;
+      border-radius: 11px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      transition: transform .32s cubic-bezier(.22, 1, .36, 1), color .2s;
+    }
+    .module-section.is-collapsed .chevron-icon {
+      transform: rotate(-90deg);
+    }
+
+    /* Smooth Collapsible Drawer */
+    .module-body {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows .36s cubic-bezier(.22, 1, .36, 1), opacity .26s ease;
+    }
+    .module-section.is-collapsed .module-body {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    .module-body-inner {
+      overflow: hidden;
+      padding-top: 18px;
+      /* Extra side/bottom padding prevents card hover shadows from clipping */
+      padding-inline: 4px;
+      padding-bottom: 10px;
+      margin-inline: -4px;
+    }
+
+    /* Lesson Grid */
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .lesson-card {
+      position: relative;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 126px; padding: 18px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--line);
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(31,41,55,.03);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .lesson-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .html-grid .lesson-card:hover { border-color: rgba(251,146,60,.55); }
+    .css-grid .lesson-card:hover { border-color: rgba(96,165,250,.55); }
+    .js-grid .lesson-card:hover { border-color: rgba(245,158,11,.55); }
+
+    .lesson-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .lesson-number {
+      font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+    }
+    .html-grid .lesson-number { color: var(--orange-deep); }
+    .css-grid .lesson-number { color: var(--blue-deep); }
+    .js-grid .lesson-number { color: var(--amber-deep); }
+
+    .lesson-arrow { color: var(--muted); font-size: .9rem; transition: transform .2s; }
+    .lesson-card:hover .lesson-arrow { transform: translate(2px, -2px); color: var(--text); }
+    .lesson-title { font-size: .93rem; font-weight: 600; line-height: 1.38; letter-spacing: -.015em; }
+
+    /* Quiz Callout Banner */
+    .quiz-banner {
+      margin-top: 18px; padding: 20px 24px; border-radius: 22px;
+      background: var(--surface); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      box-shadow: 0 8px 25px rgba(31,41,55,.03);
+    }
+    .quiz-info { display: flex; align-items: center; gap: 14px; }
+    .quiz-icon {
+      width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
+      font-size: 1.15rem; flex-shrink: 0;
+    }
+    .quiz-banner h3 { margin: 0 0 2px; font-size: 1.02rem; letter-spacing: -.02em; }
+    .quiz-banner p { margin: 0; color: var(--muted); font-size: .86rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 20px; border-radius: 14px; border: 1px solid transparent;
+      font-size: .88rem; font-weight: 700; text-decoration: none; cursor: pointer;
+      transition: transform .2s, box-shadow .2s, filter .2s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .btn-html { background: linear-gradient(135deg, #fb923c, #f97316); color: #fff; box-shadow: 0 8px 20px rgba(249,115,22,.22); }
+    .btn-css { background: linear-gradient(135deg, #60a5fa, #2563eb); color: #fff; box-shadow: 0 8px 20px rgba(37,99,235,.22); }
+    .btn-js { background: linear-gradient(135deg, #fbbf24, #d97706); color: #fff; box-shadow: 0 8px 20px rgba(217,119,6,.22); }
+
+    /* Final Exam Card */
+    .exam-card {
+      position: relative; overflow: hidden;
+      padding: clamp(26px, 4vw, 40px); border-radius: 28px;
+      background: var(--hero-wash); border: 1px solid var(--line); box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: space-between; gap: 28px;
+    }
+    .exam-card.locked { background: var(--surface); }
+    .exam-status {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      font-size: .75rem; font-weight: 700; margin-bottom: 12px;
+      background: rgba(31,41,55,.07); color: var(--muted);
+    }
+    body.dark .exam-status { background: rgba(224,231,255,.08); }
+    .exam-card:not(.locked) .exam-status {
+      background: rgba(52,211,153,.18); color: var(--green-deep);
+    }
+    .exam-info h3 { margin: 0 0 8px; font-size: clamp(1.35rem, 2.5vw, 1.8rem); letter-spacing: -.035em; }
+    .exam-info p { margin: 0 0 20px; color: var(--muted); max-width: 540px; font-size: .93rem; }
+
+    .exam-btn {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 12px 24px;
+      border-radius: 15px; font-weight: 700; font-size: .92rem; text-decoration: none;
+      color: #fff; background: var(--gradient); box-shadow: 0 10px 24px rgba(244,114,182,.25);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .exam-btn:hover { transform: translateY(-2px); }
+    .exam-btn.disabled {
+      background: var(--line); color: var(--muted); box-shadow: none; pointer-events: none;
+    }
+
+    .exam-medal-wrap {
+      width: 120px; height: 120px; border-radius: 28px; display: grid; place-items: center;
+      background: var(--surface); border: 1px solid var(--line); flex-shrink: 0;
+    }
+    .exam-medal {
+      font-size: 4.2rem; filter: grayscale(100%); opacity: .35;
+      transition: transform .4s ease, filter .4s ease, opacity .4s ease;
+      user-select: none;
+    }
+    .exam-card:not(.locked) .exam-medal {
+      filter: grayscale(0%); opacity: 1; transform: scale(1.08);
+    }
+
+    /* Tips & Common Mistakes */
+    .advice-section { padding: 38px 0 68px; }
+    .advice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .advice-card {
+      padding: 26px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line);
+      box-shadow: 0 8px 25px rgba(31,41,55,.03);
+    }
+    .advice-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .advice-icon {
+      width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-size: 1.15rem;
+    }
+    .icon-good { background: rgba(52,211,153,.16); color: var(--green-deep); }
+    .icon-avoid { background: rgba(248,113,113,.16); color: #ef4444; }
+    .advice-card h3 { margin: 0; font-size: 1.12rem; letter-spacing: -.02em; }
+
+    .advice-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+    .advice-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: .9rem; color: var(--muted);
+    }
+    .advice-list li strong { color: var(--text); font-weight: 600; }
+    .mark-good { color: var(--green-deep); font-weight: 800; }
+    .mark-avoid { color: #ef4444; font-weight: 800; }
+
+    /* Footer */
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    footer a { color: var(--muted); font-weight: 600; }
+
+    a:focus-visible, button:focus-visible { outline: 3px solid #6366f1; outline-offset: 3px; }
+
+    @media (max-width: 960px) {
+      .lesson-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .nav { min-height: 68px; }
+      .menu-toggle { display: grid; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px;
+        flex-direction: column; align-items: stretch; gap: 15px; background: var(--surface-solid); border-bottom: 1px solid var(--line);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 5px 0; }
+      .hero { padding-top: 28px; }
+      .lesson-grid { grid-template-columns: repeat(2, 1fr); }
+      .advice-grid { grid-template-columns: 1fr; }
+      .exam-card { flex-direction: column-reverse; align-items: flex-start; }
+      .toggle-all-btn { margin-left: 0; }
+    }
+    @media (max-width: 500px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .brand span { font-size: .94rem; }
+      .brand img { width: 37px; height: 37px; }
+      .lesson-grid { grid-template-columns: 1fr; }
+      .lesson-card { min-height: auto; }
+      .quiz-banner .btn, .exam-btn { width: 100%; }
+      .lesson-count { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Frontend Guides home">
+        <img src="1.png" alt="">
+        <span>Frontend Guides</span>
+      </a>
+      <nav class="nav-links" id="primaryNav" aria-label="Course navigation">
+        <a href="index.html">Home</a>
+        <a href="#part-html">HTML</a>
+        <a href="#part-css">CSS</a>
+        <a href="#part-js">JavaScript</a>
+        <a href="#final-exam">Final Exam</a>
+        <a href="notices.html">Notices</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="darkModeToggle" type="button" aria-label="Switch to dark mode" title="Toggle colour theme">🌙</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Course Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-panel">
+          <span class="eyebrow">✦ Course 1 · Structured Curriculum</span>
+          <h1>Frontend <span class="gradient-text">Basics</span></h1>
+          <p class="hero-copy">Learn HTML, CSS, and JavaScript the right way — step by step. Click any section header to collapse or expand its lessons, test yourself with module quizzes, and unlock your final exam.</p>
+          <div class="jump-bar" aria-label="Jump to section">
+            <a class="jump-pill" href="#part-html"><span class="dot dot-html"></span>Part 1: HTML</a>
+            <a class="jump-pill" href="#part-css"><span class="dot dot-css"></span>Part 2: CSS</a>
+            <a class="jump-pill" href="#part-js"><span class="dot dot-js"></span>Part 3: JavaScript</a>
+            <a class="jump-pill" href="#final-exam"><span class="dot dot-exam"></span>Final Exam</a>
+            <button class="jump-pill toggle-all-btn" id="toggleAllBtn" type="button">Collapse All</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 1: HTML -->
+    <section class="module-section container" id="part-html">
+      <button class="module-header" type="button" aria-expanded="true" aria-controls="body-html">
+        <div class="module-title-wrap">
+          <div class="module-badge badge-html" aria-hidden="true">〈/〉</div>
+          <div>
+            <p class="module-kicker kicker-html">Part 1 · Structure</p>
+            <h2>HTML Fundamentals</h2>
+          </div>
+        </div>
+        <div class="module-meta">
+          <span class="lesson-count">10 Lessons + Quiz</span>
+          <span class="chevron-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </span>
+        </div>
+      </button>
+
+      <div class="module-body" id="body-html">
+        <div class="module-body-inner">
+          <div class="lesson-grid html-grid">
+            <a class="lesson-card" href="html-lessons/lesson1.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 1</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Introduction to HTML and the Web</div>
+            </a>
+            <a class="lesson-card" href="html-lessons/lesson2.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 2</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Setting Up Your First HTML File</div>
+            </a>
+            <a class="lesson-card" href="html-lessons/lesson3.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 3</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">HTML Elements and Tags</div>
+            </a>
+            <a class="lesson-card" href="html-lessons/lesson4.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 4</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Headings and Paragraphs</div>
+            </a>
+            <a class="lesson-card" href="html-lessons/lesson5.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 5</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Text Formatting and Comments</div>
+            </a>
+            <a class="lesson-card" href="html-lessons/lesson6.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 6</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Links and Navigation</div>
+            </a>
+            <a class="lesson-card" href="html-lessons/lesson7.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 7</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Adding Images</div>
+            </a>
+            <a class="lesson-card" href="html-lessons/lesson8.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 8</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Lists: Ordered and Unordered</div>
+            </a>
+            <a class="lesson-card" href="html-lessons/lesson9.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 9</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Tables and Their Structure</div>
+            </a>
+            <a class="lesson-card" href="html-lessons/lesson10.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 10</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Forms and Input Elements</div>
+            </a>
+          </div>
+
+          <div class="quiz-banner">
+            <div class="quiz-info">
+              <div class="quiz-icon badge-html" aria-hidden="true">✍️</div>
+              <div>
+                <h3>HTML Knowledge Check</h3>
+                <p>Complete this quiz to test your HTML skills and count toward the final exam.</p>
+              </div>
+            </div>
+            <a class="btn btn-html" href="quiz/starting1.html">Start HTML Quiz <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 2: CSS -->
+    <section class="module-section container" id="part-css">
+      <button class="module-header" type="button" aria-expanded="true" aria-controls="body-css">
+        <div class="module-title-wrap">
+          <div class="module-badge badge-css" aria-hidden="true">✿</div>
+          <div>
+            <p class="module-kicker kicker-css">Part 2 · Presentation</p>
+            <h2>CSS Styling &amp; Layout</h2>
+          </div>
+        </div>
+        <div class="module-meta">
+          <span class="lesson-count">12 Lessons + Quiz</span>
+          <span class="chevron-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </span>
+        </div>
+      </button>
+
+      <div class="module-body" id="body-css">
+        <div class="module-body-inner">
+          <div class="lesson-grid css-grid">
+            <a class="lesson-card" href="css-lessons/lesson1.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 1</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Introduction to CSS</div>
+            </a>
+            <a class="lesson-card" href="css-lessons/lesson2.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 2</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Connecting CSS with HTML</div>
+            </a>
+            <a class="lesson-card" href="css-lessons/lesson3.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 3</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">CSS Selectors</div>
+            </a>
+            <a class="lesson-card" href="css-lessons/lesson4.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 4</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Colors and Backgrounds</div>
+            </a>
+            <a class="lesson-card" href="css-lessons/lesson5.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 5</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Fonts and Text Styling</div>
+            </a>
+            <a class="lesson-card" href="css-lessons/lesson6.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 6</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Width, Height and Units</div>
+            </a>
+            <a class="lesson-card" href="css-lessons/lesson7.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 7</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">The CSS Box Model</div>
+            </a>
+            <a class="lesson-card" href="css-lessons/lesson8.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 8</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Borders, Margins and Padding</div>
+            </a>
+            <a class="lesson-card" href="css-lessons/lesson9.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 9</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Styling Links and Buttons</div>
+            </a>
+            <a class="lesson-card" href="css-lessons/lesson10.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 10</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Introduction to Flexbox</div>
+            </a>
+            <a class="lesson-card" href="css-lessons/lesson11.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 11</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Introduction to Responsive Design</div>
+            </a>
+            <a class="lesson-card" href="css-lessons/lesson12.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 12</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">CSS Transitions and Hover Effects</div>
+            </a>
+          </div>
+
+          <div class="quiz-banner">
+            <div class="quiz-info">
+              <div class="quiz-icon badge-css" aria-hidden="true">🎨</div>
+              <div>
+                <h3>CSS Knowledge Check</h3>
+                <p>Make sure you understand selectors, box model, layout, and responsive styling.</p>
+              </div>
+            </div>
+            <a class="btn btn-css" href="quiz/starting2.html">Start CSS Quiz <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 3: JavaScript -->
+    <section class="module-section container" id="part-js">
+      <button class="module-header" type="button" aria-expanded="true" aria-controls="body-js">
+        <div class="module-title-wrap">
+          <div class="module-badge badge-js" aria-hidden="true">✳</div>
+          <div>
+            <p class="module-kicker kicker-js">Part 3 · Interactivity</p>
+            <h2>JavaScript Essentials</h2>
+          </div>
+        </div>
+        <div class="module-meta">
+          <span class="lesson-count">12 Lessons + Quiz</span>
+          <span class="chevron-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </span>
+        </div>
+      </button>
+
+      <div class="module-body" id="body-js">
+        <div class="module-body-inner">
+          <div class="lesson-grid js-grid">
+            <a class="lesson-card" href="js-lessons/lesson1.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 1</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Introduction to JavaScript</div>
+            </a>
+            <a class="lesson-card" href="js-lessons/lesson2.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 2</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Adding JavaScript to HTML</div>
+            </a>
+            <a class="lesson-card" href="js-lessons/lesson3.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 3</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Variables and Constants</div>
+            </a>
+            <a class="lesson-card" href="js-lessons/lesson4.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 4</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Data Types</div>
+            </a>
+            <a class="lesson-card" href="js-lessons/lesson5.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 5</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Operators and Expressions</div>
+            </a>
+            <a class="lesson-card" href="js-lessons/lesson6.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 6</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Conditional Statements</div>
+            </a>
+            <a class="lesson-card" href="js-lessons/lesson7.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 7</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Loops</div>
+            </a>
+            <a class="lesson-card" href="js-lessons/lesson8.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 8</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Functions</div>
+            </a>
+            <a class="lesson-card" href="js-lessons/lesson9.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 9</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Introduction to the DOM</div>
+            </a>
+            <a class="lesson-card" href="js-lessons/lesson10.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 10</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Selecting and Modifying HTML Elements</div>
+            </a>
+            <a class="lesson-card" href="js-lessons/lesson11.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 11</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Events and Event Listeners</div>
+            </a>
+            <a class="lesson-card" href="js-lessons/lesson12.html">
+              <div class="lesson-top"><span class="lesson-number">Lesson 12</span><span class="lesson-arrow" aria-hidden="true">↗</span></div>
+              <div class="lesson-title">Basic Form Validation</div>
+            </a>
+          </div>
+
+          <div class="quiz-banner">
+            <div class="quiz-info">
+              <div class="quiz-icon badge-js" aria-hidden="true">⚡</div>
+              <div>
+                <h3>JavaScript Knowledge Check</h3>
+                <p>Confirm your grasp of variables, functions, and the DOM before taking the final exam.</p>
+              </div>
+            </div>
+            <a class="btn btn-js" href="quiz/starting3.html">Start JS Quiz <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Exam Section -->
+    <section class="module-section container" id="final-exam">
+      <button class="module-header" type="button" aria-expanded="true" aria-controls="body-exam">
+        <div class="module-title-wrap">
+          <div class="module-badge badge-exam" aria-hidden="true">🎓</div>
+          <div>
+            <p class="module-kicker kicker-exam">Course Milestone</p>
+            <h2>Final Exam</h2>
+          </div>
+        </div>
+        <div class="module-meta">
+          <span class="chevron-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </span>
+        </div>
+      </button>
+
+      <div class="module-body" id="body-exam">
+        <div class="module-body-inner">
+          <div class="exam-card locked" id="examBox">
+            <div class="exam-info">
+              <span class="exam-status" id="examStatus">🔒 Locked · Complete all 3 quizzes</span>
+              <h3>Frontend Basics Final Exam</h3>
+              <p>Pass the HTML, CSS, and JavaScript knowledge checks to unlock the comprehensive final assessment and earn your Course 1 milestone.</p>
+              <a href="exam1.html" class="exam-btn disabled" id="examLink">Locked</a>
+            </div>
+            <div class="exam-medal-wrap" aria-hidden="true">
+              <div class="exam-medal" id="examMedal">🏅</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tips & Common Mistakes -->
+    <section class="advice-section container">
+      <div class="advice-grid">
+        <div class="advice-card">
+          <div class="advice-head">
+            <div class="advice-icon icon-good" aria-hidden="true">💡</div>
+            <h3>Tips for Beginners</h3>
+          </div>
+          <ul class="advice-list">
+            <li><span class="mark-good">✔</span><span><strong>Write code yourself</strong> — typing examples builds real muscle memory.</span></li>
+            <li><span class="mark-good">✔</span><span><strong>Bugs mean you’re learning</strong> — every error message teaches you how the browser thinks.</span></li>
+            <li><span class="mark-good">✔</span><span><strong>Learn HTML properly before JS</strong> — clean structure makes styling and scripting much easier.</span></li>
+            <li><span class="mark-good">✔</span><span><strong>Use browser DevTools early</strong> — inspect elements and experiment right inside the page.</span></li>
+            <li><span class="mark-good">✔</span><span><strong>Build small projects</strong> — apply what you learn to tiny real pages right away.</span></li>
+          </ul>
+        </div>
+
+        <div class="advice-card">
+          <div class="advice-head">
+            <div class="advice-icon icon-avoid" aria-hidden="true">⚠️</div>
+            <h3>Common Mistakes to Avoid</h3>
+          </div>
+          <ul class="advice-list">
+            <li><span class="mark-avoid">✖</span><span><strong>Skipping fundamentals</strong> — rushing past HTML semantics and CSS layout slows you down later.</span></li>
+            <li><span class="mark-avoid">✖</span><span><strong>Copy-pasting without understanding</strong> — always read through each line to know why it works.</span></li>
+            <li><span class="mark-avoid">✖</span><span><strong>Fear of breaking things</strong> — local code can always be undone, so experiment freely.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Frontend Guides. Open-source under the <a href="https://github.com/Fateen11/frontend-guides/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.</span>
+      <a href="notices.html">Notices</a>
+    </div>
+  </footer>
+
+  <script>
+    const body = document.body;
+    const themeButton = document.getElementById('darkModeToggle');
+    const savedTheme = localStorage.getItem('darkMode');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    function setTheme(isDark) {
+      body.classList.toggle('dark', isDark);
+      themeButton.textContent = isDark ? '☀️' : '🌙';
+      themeButton.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#1e293b' : '#fef3c7');
+    }
+    setTheme(savedTheme === 'enabled' || (!savedTheme && systemPrefersDark));
+
+    themeButton.addEventListener('click', () => {
+      const isDark = !body.classList.contains('dark');
+      setTheme(isDark);
+      localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+    });
+
+    // Mobile Navigation Toggle
+    const menuButton = document.getElementById('menuToggle');
+    const nav = document.getElementById('primaryNav');
+    menuButton.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      menuButton.textContent = isOpen ? '✕' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation');
+      menuButton.textContent = '☰';
+    }));
+
+    // Collapsible Module Sections
+    const moduleSections = Array.from(document.querySelectorAll('.module-section'));
+    const toggleAllBtn = document.getElementById('toggleAllBtn');
+
+    function setSectionState(section, expand) {
+      const header = section.querySelector('.module-header');
+      const bodyEl = section.querySelector('.module-body');
+      section.classList.toggle('is-collapsed', !expand);
+      header.setAttribute('aria-expanded', String(expand));
+      if (bodyEl) bodyEl.inert = !expand; // Prevents tabbing into hidden links
+    }
+
+    function updateToggleAllLabel() {
+      const anyExpanded = moduleSections.some(sec => !sec.classList.contains('is-collapsed'));
+      toggleAllBtn.textContent = anyExpanded ? 'Collapse All' : 'Expand All';
+    }
+
+    moduleSections.forEach(section => {
+      const header = section.querySelector('.module-header');
+      header.addEventListener('click', () => {
+        const isCurrentlyCollapsed = section.classList.contains('is-collapsed');
+        setSectionState(section, isCurrentlyCollapsed);
+        updateToggleAllLabel();
+      });
+    });
+
+    toggleAllBtn.addEventListener('click', () => {
+      const anyExpanded = moduleSections.some(sec => !sec.classList.contains('is-collapsed'));
+      moduleSections.forEach(sec => setSectionState(sec, !anyExpanded));
+      updateToggleAllLabel();
+    });
+
+    // Auto-expand target section when clicking jump pills or nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', () => {
+        const targetId = anchor.getAttribute('href').slice(1);
+        const targetSection = document.getElementById(targetId);
+        if (targetSection && targetSection.classList.contains('module-section')) {
+          setSectionState(targetSection, true);
+          updateToggleAllLabel();
+        }
+      });
+    });
+
+    // Final Exam Unlock Logic
+    const htmlDone = localStorage.getItem('htmlQuizDone');
+    const cssDone = localStorage.getItem('cssQuizDone');
+    const jsDone = localStorage.getItem('jsQuizDone');
+
+    if (htmlDone && cssDone && jsDone) {
+      const examBox = document.getElementById('examBox');
+      const examLink = document.getElementById('examLink');
+      const examStatus = document.getElementById('examStatus');
+
+      if (examBox && examLink) {
+        examBox.classList.remove('locked');
+        examLink.classList.remove('disabled');
+        examLink.innerHTML = 'Start Final Exam <span aria-hidden="true">↗</span>';
+        if (examStatus) examStatus.textContent = '✨ Unlocked · Ready to begin';
+      }
+    }
+  </script>
+</body>
+</html>

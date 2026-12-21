@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1719">
+  <title>CSS Quiz | Frontend Guides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="quiz2.css">
+</head>
+<body data-theme="dark">
+  <header class="site-header">
+    <a class="brand" href="../content.html"><span class="brand-mark">FG</span>Frontend <b>Guides</b></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">☀</button>
+  </header>
+  <main class="page-wrap">
+    <a href="../content.html" class="back-btn">← Back to lessons</a>
+    <section class="intro">
+      <div class="eyebrow"><i></i> CSS · PHASE 02</div>
+      <h1>Test your <span>CSS skills.</span></h1>
+      <p>Check what you've learned throughout the CSS phase, from your first style rule to layouts and responsive pages.</p>
+    </section>
+    <section class="quiz-shell">
+      <div class="quiz-topline">
+        <div><small>YOUR KNOWLEDGE CHECK</small><h2>CSS Fundamentals</h2></div>
+        <div class="timer-card"><span>TIME LEFT</span><strong id="timer">15:00</strong></div>
+      </div>
+      <div class="quiz-meta"><span>25 questions</span><b>·</b><span>Pass mark: 18 / 25</span><b>·</b><span>15 minutes</span></div>
+      <div class="progress-track"><div id="progressFill"></div></div>
+      <div class="progress-caption"><span>Answer progress</span><strong id="progressText">0 / 25 answered</strong></div>
+      <div id="quizNotice" class="notice" role="status" hidden></div>
+      <div id="app"></div>
+      <div id="quiz-result" aria-live="polite"></div>
+    </section>
+    <p class="footer">Frontend Guides <span>·</span> Learn by building, one step at a time.</p>
+  </main>
+  <script src="quiz2.js"></script>
+</body>
+</html>
