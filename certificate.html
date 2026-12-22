@@ -1,0 +1,820 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Frontend Guides Certificate of Completion."
+    >
+
+    <title>Certificate of Completion | Frontend Guides</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        /* =====================================
+           1. GLOBAL
+        ===================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #084343;
+            --primary-dark: #052c2c;
+            --accent: #ed8b00;
+            --background: #f4f6f8;
+            --surface: #ffffff;
+            --text: #172b2b;
+            --muted: #718080;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 35px 20px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            font-family: 'Montserrat', sans-serif;
+
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+
+        /* =====================================
+           2. HEADER
+        ===================================== */
+
+        .page-header {
+            width: 100%;
+            max-width: 1000px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .header-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+
+        /* =====================================
+           3. MAIN CONTAINER
+        ===================================== */
+
+        .main-container {
+            width: 100%;
+            max-width: 1000px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+        }
+
+
+        /* =====================================
+           4. PAGE INFORMATION
+        ===================================== */
+
+        .page-info {
+            text-align: center;
+        }
+
+        .page-info h1 {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 7px;
+            color: var(--primary);
+        }
+
+        .page-info p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+
+        /* =====================================
+           5. CERTIFICATE
+        ===================================== */
+
+        .certificate-wrapper {
+            position: relative;
+
+            width: 100%;
+            max-width: 900px;
+
+            aspect-ratio: 900 / 636;
+
+            overflow: hidden;
+
+            background: white;
+
+            border-radius: 5px;
+
+            box-shadow:
+                0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .cert-bg {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: fill;
+        }
+
+        .name-overlay {
+            position: absolute;
+
+            top: 41.5%;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            width: 65%;
+
+            text-align: center;
+
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(22px, 5.5vw, 54px);
+
+            color: #08322e;
+
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            pointer-events: none;
+        }
+
+.date-overlay {
+    position: absolute;
+
+    top: 72.5%;
+    left: 69.5%;
+    transform: translateX(-50%);
+
+    width: 25%;
+
+    text-align: center;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(8px, 1.7vw, 16px);
+    font-weight: 500;
+
+    color: #222222;
+
+    pointer-events: none;
+}
+
+
+        /* =====================================
+           6. ACTIONS
+        ===================================== */
+
+        .actions {
+            width: 100%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 12px 22px;
+
+            border: none;
+            border-radius: 8px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+
+            border: 1px solid #dce4e4;
+        }
+
+        .btn-secondary:hover {
+            background: #eef4f4;
+        }
+
+
+        /* =====================================
+           7. FOOTER
+        ===================================== */
+
+        .footer {
+            margin-top: 15px;
+
+            text-align: center;
+
+            font-size: 11px;
+            line-height: 1.8;
+
+            color: var(--muted);
+        }
+
+        .footer strong {
+            color: var(--primary);
+        }
+
+
+        /* =====================================
+           8. ERROR STATE
+        ===================================== */
+
+        .error-container {
+            width: 100%;
+            max-width: 500px;
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            background: white;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .error-container h2 {
+            font-size: 21px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .error-container p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+
+        /* =====================================
+           9. RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .page-info h1 {
+                font-size: 22px;
+            }
+
+            .certificate-wrapper {
+                border-radius: 2px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+        }
+
+
+        /* =====================================
+           10. PRINT
+        ===================================== */
+
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+
+        @media print {
+
+            html,
+            body {
+                width: 297mm;
+                height: 210mm;
+
+                padding: 0;
+                margin: 0;
+
+                background: white;
+            }
+
+            .page-header,
+            .page-info,
+            .actions,
+            .footer {
+                display: none !important;
+            }
+
+            .main-container {
+                display: block;
+
+                width: 297mm;
+                max-width: none;
+
+                margin: 0;
+                padding: 0;
+            }
+
+            .certificate-wrapper {
+                width: 297mm;
+                height: 210mm;
+
+                max-width: none;
+
+                aspect-ratio: auto;
+
+                border-radius: 0;
+                box-shadow: none;
+
+                overflow: hidden;
+
+                break-inside: avoid;
+            }
+
+            .cert-bg {
+                width: 100%;
+                height: 100%;
+            }
+
+            .name-overlay {
+                font-size: 54px;
+            }
+
+            .date-overlay {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="page-header">
+
+        <div class="brand">
+            Frontend <span>Guides</span>
+        </div>
+
+        <div class="header-label">
+            Certificate of Completion
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-container">
+
+        <section class="page-info">
+
+            <h1>Your Achievement</h1>
+
+            <p>
+                Congratulations on completing the Frontend Guides
+                learning programme.
+            </p>
+
+        </section>
+
+
+        <!-- Certificate -->
+
+        <section
+            class="certificate-wrapper hidden"
+            id="certificate"
+            aria-label="Certificate of completion"
+        >
+
+            <img
+                src="cert.png"
+                alt="Frontend Guides certificate background"
+                class="cert-bg"
+            >
+
+            <div
+                class="name-overlay"
+                id="certName"
+            ></div>
+
+            <div
+                class="date-overlay"
+                id="certDate"
+            ></div>
+
+        </section>
+
+
+        <!-- Actions -->
+
+        <div class="actions hidden" id="actions">
+
+            <button
+                type="button"
+                class="btn btn-primary"
+                id="printBtn"
+            >
+                Print / Save as PDF
+            </button>
+
+            <button
+                type="button"
+                class="btn btn-secondary"
+                id="backBtn"
+            >
+                Back to Frontend Guides
+            </button>
+
+        </div>
+
+
+        <!-- Error -->
+
+        <section
+            class="error-container hidden"
+            id="errorContainer"
+            role="alert"
+        >
+
+            <h2 id="errorTitle">
+                Certificate unavailable
+            </h2>
+
+            <p id="errorMessage">
+                We could not verify your examination result.
+            </p>
+
+            <button
+                type="button"
+                class="btn btn-primary"
+                id="errorBackBtn"
+            >
+                Back to Frontend Guides
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="footer">
+
+        <p>
+            Powered by <strong>Frontend Guides</strong>
+        </p>
+
+        <p>
+            Learn. Build. Create.
+        </p>
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script>
+
+        (() => {
+
+            'use strict';
+
+            // ---------------------------------
+            // Configuration
+            // ---------------------------------
+
+            const RESULT_KEY = 'fg-final-exam-result';
+            const PASSED_KEY = 'fg-final-exam-passed';
+
+            const $ = id =>
+                document.getElementById(id);
+
+
+            // ---------------------------------
+            // Navigation
+            // ---------------------------------
+
+            function goBack() {
+
+                window.location.href =
+                    './index.html';
+
+            }
+
+
+            // ---------------------------------
+            // Error display
+            // ---------------------------------
+
+            function showError(title, message) {
+
+                $('certificate').classList.add('hidden');
+                $('actions').classList.add('hidden');
+
+                $('errorContainer').classList.remove('hidden');
+
+                $('errorTitle').textContent = title;
+                $('errorMessage').textContent = message;
+
+            }
+
+
+            // ---------------------------------
+            // Date formatting
+            // ---------------------------------
+
+            function formatDate(record) {
+
+                let date;
+
+                if (record.submittedAtMs) {
+
+                    date = new Date(
+                        Number(record.submittedAtMs)
+                    );
+
+                } else if (record.submittedAt) {
+
+                    date = new Date(
+                        record.submittedAt
+                    );
+
+                } else {
+
+                    return 'Date unavailable';
+
+                }
+
+                if (Number.isNaN(date.getTime())) {
+                    return 'Date unavailable';
+                }
+
+                return date.toLocaleDateString(
+                    'en-US',
+                    {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    }
+                );
+
+            }
+
+
+            // ---------------------------------
+            // Verify result
+            // ---------------------------------
+
+            function getVerifiedResult() {
+
+                try {
+
+                    const saved = localStorage.getItem(
+                        RESULT_KEY
+                    );
+
+                    if (!saved) {
+                        return null;
+                    }
+
+                    const record = JSON.parse(saved);
+
+                    if (
+                        !record ||
+                        typeof record !== 'object'
+                    ) {
+                        return null;
+                    }
+
+                    if (
+                        typeof record.student !== 'string' ||
+                        !record.student.trim()
+                    ) {
+                        return null;
+                    }
+
+                    if (
+                        typeof record.total !== 'number' ||
+                        !Number.isFinite(record.total)
+                    ) {
+                        return null;
+                    }
+
+                    // Check both the saved pass status
+                    // and the actual examination score.
+                    if (
+                        record.passed !== true ||
+                        record.total < 60 ||
+                        localStorage.getItem(PASSED_KEY) !== 'true'
+                    ) {
+                        return null;
+                    }
+
+                    return record;
+
+                } catch (error) {
+
+                    console.error(
+                        'Certificate verification error:',
+                        error
+                    );
+
+                    return null;
+
+                }
+
+            }
+
+
+            // ---------------------------------
+            // Display certificate
+            // ---------------------------------
+
+            function displayCertificate(record) {
+
+                $('certName').textContent =
+                    record.student.trim();
+
+                $('certDate').textContent =
+                    formatDate(record);
+
+                $('certificate').classList.remove('hidden');
+
+                $('actions').classList.remove('hidden');
+
+            }
+
+
+            // ---------------------------------
+            // Initialize
+            // ---------------------------------
+
+            function init() {
+
+                const record = getVerifiedResult();
+
+                if (!record) {
+
+                    showError(
+                        'Certificate unavailable',
+                        'A valid passing examination result was not found. Complete the final examination and pass to receive your certificate.'
+                    );
+
+                    return;
+
+                }
+
+                displayCertificate(record);
+
+            }
+
+
+            // ---------------------------------
+            // Event listeners
+            // ---------------------------------
+
+            $('printBtn').addEventListener(
+                'click',
+                () => {
+
+                    const record = getVerifiedResult();
+
+                    if (!record) {
+
+                        showError(
+                            'Certificate unavailable',
+                            'Your examination result could not be verified.'
+                        );
+
+                        return;
+
+                    }
+
+                    window.print();
+
+                }
+            );
+
+            $('backBtn').addEventListener(
+                'click',
+                goBack
+            );
+
+            $('errorBackBtn').addEventListener(
+                'click',
+                goBack
+            );
+
+
+            // Start
+            init();
+
+        })();
+
+    </script>
+
+</body>
+</html>

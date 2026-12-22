@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b2b"><meta name="description" content="Frontend Guides practical final examination.">
+  <title>Final Examination | Frontend Guides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+  <link rel="stylesheet" href="exam1.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">FG</span> Frontend Guides</a><div class="top-actions"><span class="exam-label">PRACTICAL FINAL EXAM</span><div class="timer" id="timer">02:00:00</div></div></header>
+  <main class="shell" id="app">
+    <section class="welcome panel" id="welcome">
+      <span class="eyebrow">YOUR LEARNING JOURNEY, PUT TO THE TEST</span><h1>Final Examination</h1><p class="lead">Build, experiment and demonstrate what you can do with HTML, CSS and JavaScript.</p>
+      <div class="stats"><div><strong>100</strong><span>Total marks</span></div><div><strong>120 min</strong><span>Time allowed</span></div><div><strong>4</strong><span>Practical stages</span></div></div>
+      <div class="stats1"><div><strong>60/100</strong><span>Pass Marks</span></div></div>
+      <div class="notice"><strong>Before you begin</strong><ul><li>This is one continuous, 120-minute examination.</li><li>Complete three focused coding tasks and one integrated project.</li><li>Use the live preview to test your work.</li><li>Your work is stored in this browser while the exam is open.</li><li>Automated grading checks observable requirements, not code quality perfectly.</li></ul></div>
+      <label class="name-field">Student name <input id="studentName" maxlength="60" placeholder="Enter your name" autocomplete="name"></label>
+      <button class="primary" id="startBtn">Start examination <span>→</span></button>
+      <p class="fineprint">Starting the examination begins the timer. Do not refresh or close this page.</p>
+    </section>
+    <section class="exam hidden" id="exam">
+      <div class="progress-row"><div><span class="eyebrow" id="stageKicker">STAGE 01 OF 04</span><h1 id="stageTitle">HTML Challenge</h1></div><div class="marks"><strong id="stageMarks">20</strong><span>marks</span></div></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div class="workspace">
+        <aside class="instructions panel"><span class="eyebrow">YOUR TASK</span><h2 id="taskTitle"></h2><p id="taskDescription"></p><h3>Requirements</h3><ul id="requirements"></ul><div class="tip"><strong>Tip</strong><p>Write your own solution. Test it in the preview before moving on.</p></div></aside>
+        <section class="coding panel">
+          <div class="editor-tabs"><button class="tab active" data-editor="html">HTML</button><button class="tab" data-editor="css">CSS</button><button class="tab" data-editor="js">JavaScript</button></div>
+          <div class="editor-wrap"><textarea id="htmlCode"></textarea><textarea id="cssCode" class="hidden"></textarea><textarea id="jsCode" class="hidden"></textarea></div>
+          <div class="editor-footer"><span id="editorHint">index.html</span><button class="secondary" id="runBtn">▶ Run preview</button></div>
+          <div class="preview-heading"><strong>Live preview</strong><span>Runs locally in your browser</span></div><iframe id="preview" title="Your code preview" sandbox="allow-scripts"></iframe>
+          <div class="stage-actions"><button class="secondary" id="backBtn">← Previous</button><button class="primary" id="nextBtn">Save & continue →</button></div>
+        </section>
+      </div>
+    </section>
+    <section class="result panel hidden" id="result"><span class="eyebrow">EXAMINATION SUBMITTED</span><h1 id="resultHeading">Your results</h1><div class="score"><strong id="totalScore">0</strong><span>/ 100</span></div><p id="resultMessage"></p><div id="breakdown" class="breakdown"></div><button class="secondary" id="reviewBtn">Review grading details</button><div id="details" class="details hidden"></div><p class="fineprint">This result is generated in your browser. It is not server-verified and should not be used as tamper-proof certification evidence.</p></section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+  <script src="exam1.js"></script>
+</body></html>
