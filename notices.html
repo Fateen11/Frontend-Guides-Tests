@@ -159,7 +159,63 @@
       content: ""; position: absolute; inset: 0 auto 0 0; width: 5px;
       background: linear-gradient(180deg, var(--orange), var(--pink));
     }
-    .notice.open-source::before { background: linear-gradient(180deg, var(--teal), #60a5fa); }
+    .notice.open-source::before { background: linear-gradient(180deg, var(--teal), #60fa93); }
+
+/* =================================
+   NEW FRONTEND GUIDES UPDATE
+================================= */
+
+.notice.update-v2::before {
+    background: linear-gradient(
+        180deg,
+        #f97316,
+        #ec4899,
+        #8b5cf6
+    );
+}
+
+.update-v2 .notice-label {
+    color: #9333ea;
+    background: rgba(167, 139, 250, .15);
+}
+
+.update-v2 h2 {
+    background: linear-gradient(
+        95deg,
+        #f97316,
+        #ec4899,
+        #8b5cf6
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.update-v2 .feature-icon {
+    background: rgba(167, 139, 250, .15);
+    color: #9333ea;
+}
+
+body.dark .update-v2 .notice-label {
+    color: #c4b5fd;
+}
+
+body.dark .update-v2 .feature-icon {
+    color: #c4b5fd;
+}
+
+body.dark .update-v2 h2 {
+    background: linear-gradient(
+        95deg,
+        #fb923c,
+        #f472b6,
+        #a78bfa
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
     .notice-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 15px; }
     .notice-label {
       display: inline-flex; align-items: center; gap: 7px;
@@ -221,10 +277,66 @@
       <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> The noticeboard</span>
       <h1 id="page-title">Latest Notices</h1>
       <p>Updates, announcements, and important news from the Frontend Guides community. Stay in the loop as the learning journey grows.</p>
-      <div class="update-strip"><span aria-hidden="true">◷</span> Last updated <strong>30 April 2026</strong></div>
+      <div class="update-strip"><span aria-hidden="true">◷</span> Last updated <strong>23 December 2026</strong></div>
     </section>
 
     <section class="notice-list" aria-label="Announcements">
+
+<article class="notice update-v2">
+  <div class="notice-top">
+    <span class="notice-label"><span aria-hidden="true">✦</span> Major update</span>
+    <span class="notice-date">23 December 2026</span>
+  </div>
+
+  <h2>A New Chapter for Frontend Guides</h2>
+
+  <div class="notice-content">
+    <p>Dear Community,</p>
+
+    <p>We're excited to announce a major evolution of Frontend Guides! Over time, we've been working to make the platform more accessible, engaging, and effective for anyone beginning their journey into web development.</p>
+
+    <p><strong>Introducing a refreshed Frontend Guides experience!</strong></p>
+
+    <p>This update brings a redesigned interface, an improved learning curriculum, interactive lessons, and an enhanced assessment system, all built with absolute beginners in mind.</p>
+
+    <p><strong>Here's what's new:</strong></p>
+
+    <div class="feature-list">
+      <div class="feature">
+        <span class="feature-icon" aria-hidden="true">✦</span>
+        <span><strong>Modernized Platform Design</strong> – A refreshed homepage, improved navigation, responsive layouts, and an enhanced overall interface.</span>
+      </div>
+
+      <div class="feature">
+        <span class="feature-icon" aria-hidden="true">📚</span>
+        <span><strong>Updated Learning Curriculum</strong> – A structured beginner-friendly learning path covering HTML, CSS, and JavaScript, with redesigned lessons and learning materials.</span>
+      </div>
+
+      <div class="feature">
+        <span class="feature-icon" aria-hidden="true">⌨</span>
+        <span><strong>Interactive Lessons</strong> – Newly introduced interactive learning experiences that let learners actively engage with concepts and explore web development more practically.</span>
+      </div>
+
+      <div class="feature">
+        <span class="feature-icon" aria-hidden="true">✓</span>
+        <span><strong>Improved Assessment System</strong> – Updated HTML, CSS, and JavaScript quizzes, alongside a new coding-based Final Examination.</span>
+      </div>
+
+      <div class="feature">
+        <span class="feature-icon" aria-hidden="true">☼</span>
+        <span><strong>Enhanced Learning Experience</strong> – Better-organized content, improved themes, and a more beginner-friendly environment throughout the platform.</span>
+      </div>
+    </div>
+
+    <p>These improvements represent another important milestone in our journey. We're continuously working to make learning frontend development simpler, more practical, and more enjoyable.</p>
+
+    <p>Thank you for being part of the Frontend Guides community. We hope you enjoy exploring everything that's new!</p>
+
+    <p class="closing">Learn. Build. Grow. 🚀</p>
+  </div>
+</article>
+
+
       <article class="notice open-source">
         <div class="notice-top">
           <span class="notice-label"><span aria-hidden="true">✦</span> Project update</span>
@@ -251,7 +363,7 @@
       <article class="notice">
         <div class="notice-top">
           <span class="notice-label"><span aria-hidden="true">✧</span> Announcement</span>
-          <span class="notice-date">2026</span>
+          <span class="notice-date">5 April 2024</span>
         </div>
         <h2>A Beginning!</h2>
         <div class="notice-content">
